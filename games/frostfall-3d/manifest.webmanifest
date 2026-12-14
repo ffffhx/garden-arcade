@@ -1,0 +1,26 @@
+{
+  "name": "极寒72小时 3D · Frostfall: Last Shelter 3D",
+  "short_name": "极寒72h 3D",
+  "description": "极寒末日 3D 生存守望：添煤扩炉、幸存者分工、极地雪橇犬护卫与 72 小时直升机救援",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1828",
+  "theme_color": "#0c1828",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

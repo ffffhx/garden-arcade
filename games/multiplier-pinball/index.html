@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#050814" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>弹球印钞机：倍率弹珠台</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050814'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2310b981' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23fbbf24'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DfjzHGyj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D0R9QNQU.css">
+  </head>
+  <body>
+    <div id="app-shell">
+      <main id="stage" data-phase="title">
+        <canvas id="game-canvas" aria-label="弹球印钞机游戏画布"></canvas>
+
+        <!-- Top Cyber-Glass HUD (strictly above FIELD_TOP = 92) -->
+        <header id="hud-top" class="hud-top" aria-label="游戏状态栏">
+          <div class="hud-glass">
+            <div class="hud-row-main">
+              <div class="hud-left">
+                <span id="hud-wave" class="hud-pill hud-wave">波次 01</span>
+                <span id="hud-mode-badge" class="hud-pill hud-daily hidden">每日种子</span>
+              </div>
+
+              <div class="hud-center">
+                <div id="hud-score" class="hud-score" aria-label="当前得分">0</div>
+                <div id="hud-cash" class="hud-cash-pill" aria-label="本局现金">$ 0</div>
+              </div>
+
+              <div class="hud-right">
+                <button
+                  id="btn-mute"
+                  class="hud-icon-btn"
+                  type="button"
+                  title="切换音效"
+                  aria-label="切换音效"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                </button>
+                <button
+                  id="btn-home"
+                  class="hud-icon-btn"
+                  type="button"
+                  title="返回主页"
+                  aria-label="返回主页"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10.5L12 3l9 7.5"></path>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hud-row-sub">
+              <span id="hud-balls-status" class="hud-sub-label">● 8 弹珠待发</span>
+              <div class="fever-meter-wrap" title="FEVER 印钞狂潮进度">
+                <div class="fever-track">
+                  <div id="hud-fever-fill" class="fever-fill"></div>
+                </div>
+                <span id="hud-fever-tag" class="fever-tag">FEVER</span>
+              </div>
+              <span id="hud-combo" class="hud-combo">连击 ×0</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Bottom Action Dock (strictly inside 724..800 below LAUNCHER_Y = 698) -->
+        <footer id="hud-bottom" class="hud-bottom hidden" aria-label="底部操作栏">
+          <!-- Aiming Phase Dock -->
+          <div id="dock-aiming" class="dock-bar dock-aiming">
+            <div class="dock-meta-group">
+              <span id="aim-balls-chip" class="dock-chip dock-chip-cyan">弹珠 ×8</span>
+              <span id="aim-gadgets-chip" class="dock-chip dock-chip-violet">已部署 1 机关</span>
+            </div>
+            <div class="dock-right-slot">
+              <span id="aim-hint-text" class="dock-hint">拖动机关调位 · 按住空地瞄准</span>
+              <button id="btn-rotate-gadget" class="btn-dock-rotate hidden" type="button">
+                <span class="rotate-glyph" aria-hidden="true">↻</span>
+                <span>旋转机关</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Firing Phase Dock -->
+          <div id="dock-firing" class="dock-bar dock-firing hidden">
+            <div id="firing-ball-badge" class="firing-counter">
+              <span class="firing-pulse-dot" aria-hidden="true"></span>
+              <span id="firing-ball-text">⚡ 0 球狂炸</span>
+            </div>
+            <div class="firing-controls">
+              <button id="btn-speed" class="btn-dock-speed" type="button" aria-label="切换加速倍率">
+                1×
+              </button>
+              <button id="btn-recall" class="btn-dock-recall" type="button">
+                一键收球
+              </button>
+            </div>
+          </div>
+        </footer>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <!-- Title / Launch Overlay -->
+        <section id="overlay-title" class="overlay overlay-title" aria-label="开始界面">
+          <div class="title-panel">
+            <div class="title-hero">
+              <div class="title-emblem" aria-hidden="true">
+                <div class="emblem-ring"></div>
+                <span class="emblem-glyph">×3</span>
+              </div>
+              <h1 class="title-main">弹球印钞机</h1>
+              <p class="title-sub">倍率弹珠台 · MULTIPLIER PINBALL</p>
+              <div class="title-chips">
+                <span class="teaser-chip chip-cyan">×2/×3 自由摆门</span>
+                <span class="teaser-chip chip-gold">百球印钞狂潮</span>
+                <span class="teaser-chip chip-magenta">每日同种 PK</span>
+              </div>
+            </div>
+
+            <div class="title-stats-card">
+              <div class="stat-cell">
+                <span class="stat-label">历史最高</span>
+                <strong id="title-best-score" class="stat-val val-cyan">0</strong>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-cell">
+                <span class="stat-label">印钞金库</span>
+                <strong id="title-bank-cash" class="stat-val val-gold">$0</strong>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-cell">
+                <span class="stat-label">最高同屏球</span>
+                <strong id="title-best-balls" class="stat-val val-magenta">0</strong>
+              </div>
+            </div>
+
+            <div class="title-actions">
+              <button id="btn-play-standard" class="btn-cta-primary" type="button">
+                <span class="btn-cta-shine" aria-hidden="true"></span>
+                <span class="btn-cta-label">开始印钞</span>
+                <span class="btn-cta-tag">肉鸽构筑 · 无限冲分</span>
+              </button>
+
+              <div class="title-actions-row">
+                <button id="btn-play-daily" class="btn-glass-daily" type="button">
+                  <span class="btn-mini-icon" aria-hidden="true">◈</span>
+                  <span>每日种子挑战</span>
+                </button>
+                <button id="btn-open-workshop" class="btn-glass-workshop" type="button">
+                  <span class="btn-mini-icon" aria-hidden="true">⚙</span>
+                  <span>印钞工坊</span>
+                  <span id="workshop-afford-dot" class="afford-dot hidden" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <button id="btn-open-daily" class="btn-glass-tertiary" type="button">
+                <span>战绩与种子 PK</span>
+              </button>
+            </div>
+
+            <p class="title-footer-tip">拖放倍率门搭建印钞流水线 · 单指瞄准释放百球狂潮</p>
+          </div>
+        </section>
+
+        <!-- 3-Choice Roguelike Draft Overlay -->
+        <section id="overlay-draft" class="overlay overlay-draft hidden" aria-label="机关构筑三选一">
+          <div class="draft-container">
+            <div class="draft-header">
+              <span id="draft-wave-pill" class="draft-eyebrow">WAVE CLEAR</span>
+              <h2 class="draft-title">波次通关 · 机关构筑三选一</h2>
+              <p class="draft-sub">选机关后可直接在场地自由拖放！</p>
+            </div>
+            <div id="draft-cards-list" class="draft-cards-list"></div>
+          </div>
+        </section>
+
+        <!-- Game Over / Battle Report Overlay -->
+        <section id="overlay-gameover" class="overlay overlay-gameover hidden" aria-label="防线失守结算">
+          <div class="gameover-card">
+            <div class="gameover-header">
+              <span class="meltdown-badge">⚠ DANGER LINE BREACHED</span>
+              <span id="go-new-best" class="new-best-ribbon hidden">★ 刷新历史最高纪录!</span>
+              <h2 class="gameover-title">防线失守 · 印钞机熔毁！</h2>
+              <p id="go-mode-sub" class="gameover-sub">经典模式 · RUN-000000</p>
+            </div>
+
+            <div id="go-record-gap" class="record-gap-banner">距历史最高纪录差 0 分</div>
+
+            <div class="gameover-grid">
+              <div class="go-metric">
+                <span class="go-metric-label">存活波数</span>
+                <strong id="go-wave" class="go-metric-val val-danger">第 1 波</strong>
+              </div>
+              <div class="go-metric">
+                <span class="go-metric-label">本局得分</span>
+                <strong id="go-score" class="go-metric-val val-cyan">0</strong>
+              </div>
+              <div class="go-metric">
+                <span class="go-metric-label">最高同屏球数</span>
+                <strong id="go-peak-balls" class="go-metric-val val-magenta">0</strong>
+              </div>
+              <div class="go-metric">
+                <span class="go-metric-label">局外升级金币</span>
+                <strong id="go-cash" class="go-metric-val val-gold">+$0</strong>
+              </div>
+            </div>
+
+            <div class="share-box">
+              <div class="share-box-head">
+                <span class="share-label">战绩分享码 · 粘贴即可同种复仇</span>
+              </div>
+              <div class="share-row">
+                <code id="go-share-code" class="share-code">MP|RUN-000000|W1|S0|B0</code>
+                <button id="btn-copy-share" class="btn-copy-code" type="button">复制挑战码</button>
+              </div>
+            </div>
+
+            <div class="gameover-actions">
+              <button id="btn-restart" class="btn-cta-primary btn-restart-main" type="button">
+                <span class="btn-cta-shine" aria-hidden="true"></span>
+                <span class="btn-cta-label">1秒再来一局</span>
+              </button>
+              <div class="gameover-actions-row">
+                <button id="btn-gameover-workshop" class="btn-glass-workshop" type="button">
+                  <span>去印钞工坊升级</span>
+                  <span id="go-workshop-afford-dot" class="afford-dot hidden" aria-hidden="true"></span>
+                </button>
+                <button id="btn-return-title" class="btn-glass-tertiary" type="button">
+                  <span>返回主页</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modal 1: Workshop Permanent Upgrades -->
+        <div id="modal-workshop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="workshop-title">
+          <div class="modal-sheet">
+            <div class="modal-header">
+              <div class="modal-title-group">
+                <h2 id="workshop-title" class="modal-title">印钞工坊</h2>
+                <span id="workshop-cash" class="modal-cash-pill">印钞金库: $0</span>
+              </div>
+              <button id="btn-close-workshop" class="modal-close-btn" type="button" aria-label="关闭工坊">×</button>
+            </div>
+            <div id="workshop-list" class="workshop-list"></div>
+          </div>
+        </div>
+
+        <!-- Modal 2: Daily Seed & Local Leaderboard -->
+        <div id="modal-daily" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="daily-modal-title">
+          <div class="modal-sheet modal-sheet-daily">
+            <div class="modal-header">
+              <div class="modal-title-group">
+                <h2 id="daily-modal-title" class="modal-title">每日种子 &amp; 战绩榜</h2>
+              </div>
+              <button id="btn-close-daily" class="modal-close-btn" type="button" aria-label="关闭战绩榜">×</button>
+            </div>
+
+            <div class="daily-hero-card">
+              <div class="daily-hero-info">
+                <div class="daily-seed-line">
+                  <span class="daily-tag">今日种子</span>
+                  <code id="daily-today-seed" class="daily-seed-code">DAILY-00000000</code>
+                </div>
+                <div id="daily-today-best" class="daily-best-text">今日尚未留下战绩</div>
+              </div>
+              <button id="btn-daily-modal-play" class="btn-daily-go" type="button">挑战今日种子</button>
+            </div>
+
+            <div class="seed-pk-box">
+              <label for="input-seed-code" class="seed-pk-label">粘贴好友分享码或种子，同局开战</label>
+              <div class="seed-pk-row">
+                <input
+                  id="input-seed-code"
+                  class="seed-input"
+                  type="text"
+                  placeholder="MP|DAILY-... 或 RUN-..."
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button id="btn-play-custom-seed" class="btn-seed-go" type="button">同局开战</button>
+              </div>
+            </div>
+
+            <div class="leaderboard-section">
+              <div class="leaderboard-head">
+                <span>本地最高战绩</span>
+                <span id="leaderboard-count" class="leaderboard-count">TOP 6</span>
+              </div>
+              <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="极寒72小时 3D 图标">
+  <defs>
+    <radialGradient id="skyGrad" cx="50%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#153252" />
+      <stop offset="55%" stop-color="#0c1828" />
+      <stop offset="100%" stop-color="#07101c" />
+    </radialGradient>
+
+    <linearGradient id="auroraGrad" x1="12%" y1="68%" x2="88%" y2="24%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="28%" stop-color="#22d3ee" stop-opacity="0.58" />
+      <stop offset="56%" stop-color="#34d399" stop-opacity="0.72" />
+      <stop offset="82%" stop-color="#38bdf8" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="auroraCore" x1="18%" y1="62%" x2="82%" y2="28%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0" />
+      <stop offset="45%" stop-color="#6ee7b7" stop-opacity="0.82" />
+      <stop offset="72%" stop-color="#7dd3fc" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="meltGlow" cx="50%" cy="66%" r="42%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.88" />
+      <stop offset="28%" stop-color="#fb923c" stop-opacity="0.58" />
+      <stop offset="62%" stop-color="#ea580c" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="furnaceCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="32%" stop-color="#fde047" />
+      <stop offset="68%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </radialGradient>
+
+    <linearGradient id="snowGround" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b3a5c" />
+      <stop offset="45%" stop-color="#122740" />
+      <stop offset="100%" stop-color="#0b1726" />
+    </linearGradient>
+
+    <linearGradient id="roofSnow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="55%" stop-color="#bae6fd" />
+      <stop offset="100%" stop-color="#7dd3fc" />
+    </linearGradient>
+
+    <linearGradient id="shelterSteel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27405c" />
+      <stop offset="100%" stop-color="#111f30" />
+    </linearGradient>
+
+    <linearGradient id="steamGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fdba74" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="softBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+
+    <filter id="coreGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="cardClip">
+      <rect x="12" y="12" width="488" height="488" rx="108" />
+    </clipPath>
+  </defs>
+
+  <!-- Maskable full-bleed base -->
+  <rect width="512" height="512" fill="#0c1828" />
+
+  <!-- Rounded-rect polar night backdrop -->
+  <g clip-path="url(#cardClip)">
+    <rect x="12" y="12" width="488" height="488" rx="108" fill="url(#skyGrad)" />
+
+    <!-- Subtle cyan-emerald aurora arc -->
+    <path
+      d="M 52 214 C 134 114, 248 92, 336 128 C 392 151, 434 134, 470 98 L 470 156 C 424 196, 368 202, 310 176 C 232 142, 138 164, 52 252 Z"
+      fill="url(#auroraGrad)"
+      filter="url(#softBlur)"
+    />
+    <path
+      d="M 74 206 C 154 128, 254 114, 336 144 C 386 162, 424 148, 456 118"
+      fill="none"
+      stroke="url(#auroraCore)"
+      stroke-width="10"
+      stroke-linecap="round"
+    />
+
+    <!-- Polar night stars -->
+    <g fill="#e0f2fe" opacity="0.82">
+      <circle cx="112" cy="112" r="2.6" />
+      <circle cx="164" cy="92" r="2.0" />
+      <circle cx="294" cy="84" r="2.5" />
+      <circle cx="384" cy="96" r="2.2" />
+      <circle cx="412" cy="148" r="2.8" />
+      <circle cx="94" cy="164" r="2.1" />
+    </g>
+
+    <!-- Distant glacier ridges -->
+    <path d="M 12 344 L 116 254 L 194 316 L 284 244 L 382 308 L 444 268 L 500 326 L 500 500 L 12 500 Z" fill="#132942" />
+    <path d="M 116 254 L 146 278 L 122 284 L 96 276 Z" fill="#7dd3fc" opacity="0.34" />
+    <path d="M 284 244 L 316 268 L 286 272 L 260 264 Z" fill="#7dd3fc" opacity="0.34" />
+
+    <!-- Foreground arctic snowfield -->
+    <path d="M 12 356 Q 140 328 256 338 Q 374 348 500 330 L 500 500 L 12 500 Z" fill="url(#snowGround)" />
+
+    <!-- Radiating warm melt-ring glow -->
+    <ellipse cx="256" cy="364" rx="194" ry="82" fill="url(#meltGlow)" />
+    <ellipse cx="256" cy="374" rx="146" ry="38" fill="none" stroke="#fb923c" stroke-opacity="0.45" stroke-width="3" />
+    <ellipse cx="256" cy="374" rx="176" ry="48" fill="none" stroke="#38bdf8" stroke-opacity="0.26" stroke-width="2" stroke-dasharray="10 10" />
+
+    <!-- Chimney steam & embers -->
+    <path
+      d="M 244 176 C 236 144, 266 130, 262 104 C 258 84, 276 72, 286 64 C 282 88, 294 102, 286 124 C 278 146, 268 158, 268 176 Z"
+      fill="url(#steamGrad)"
+    />
+    <circle cx="266" cy="144" r="3" fill="#fde047" />
+    <circle cx="278" cy="122" r="2.2" fill="#fb923c" />
+    <circle cx="248" cy="132" r="2" fill="#fdba74" />
+
+    <!-- Central boiler stack & Frostpunk shelter silhouette -->
+    <g>
+      <!-- Boiler chimney stack -->
+      <rect x="236" y="168" width="40" height="82" rx="6" fill="#182b42" stroke="#3b5b7c" stroke-width="3" />
+      <rect x="230" y="164" width="52" height="12" rx="5" fill="#2b4766" />
+      <rect x="242" y="190" width="28" height="7" rx="3" fill="#f97316" opacity="0.85" />
+
+      <!-- Shelter main hull -->
+      <path
+        d="M 132 372 L 132 288 L 256 196 L 380 288 L 380 372 Z"
+        fill="url(#shelterSteel)"
+        stroke="#39587a"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+
+      <!-- Side buttress ribs -->
+      <path d="M 118 372 L 138 308 L 154 308 L 146 372 Z" fill="#152538" />
+      <path d="M 394 372 L 374 308 L 358 308 L 366 372 Z" fill="#152538" />
+
+      <!-- Snowy peaked roof eaves -->
+      <path
+        d="M 108 294 L 256 182 L 404 294 L 382 308 L 256 212 L 130 308 Z"
+        fill="url(#roofSnow)"
+      />
+      <path
+        d="M 112 294 L 256 184 L 400 294"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        opacity="0.72"
+      />
+
+      <!-- Flanking warm windows -->
+      <rect x="162" y="302" width="24" height="32" rx="6" fill="#fb923c" />
+      <rect x="166" y="306" width="16" height="24" rx="4" fill="#fef08a" />
+      <rect x="326" y="302" width="24" height="32" rx="6" fill="#fb923c" />
+      <rect x="330" y="306" width="16" height="24" rx="4" fill="#fef08a" />
+
+      <!-- Central Frostpunk furnace hearth core -->
+      <circle cx="256" cy="316" r="46" fill="#0f1b2b" stroke="#47698c" stroke-width="5" />
+      <circle cx="256" cy="316" r="34" fill="url(#furnaceCore)" filter="url(#coreGlow)" />
+      <!-- Furnace iron grate bars -->
+      <g stroke="#29150b" stroke-width="4.5" stroke-linecap="round" opacity="0.76">
+        <line x1="256" y1="284" x2="256" y2="348" />
+        <line x1="234" y1="294" x2="278" y2="338" />
+        <line x1="278" y1="294" x2="234" y2="338" />
+        <circle cx="256" cy="316" r="14" fill="none" />
+      </g>
+      <!-- Inner white-hot heart -->
+      <circle cx="256" cy="316" r="9" fill="#fffbeb" />
+
+      <!-- Base hearth plinth -->
+      <rect x="122" y="366" width="268" height="16" rx="8" fill="#1e354f" stroke="#4b7096" stroke-width="2" />
+    </g>
+
+    <!-- Crisp 6-point snow crystals -->
+    <g stroke="#bae6fd" stroke-width="3.2" stroke-linecap="round" opacity="0.9">
+      <!-- Top-left crystal -->
+      <g transform="translate(116 142)">
+        <line x1="0" y1="-18" x2="0" y2="18" />
+        <line x1="-15.6" y1="-9" x2="15.6" y2="9" />
+        <line x1="-15.6" y1="9" x2="15.6" y2="-9" />
+        <path d="M -5 -12 L 0 -8 L 5 -12 M -5 12 L 0 8 L 5 12" fill="none" stroke-width="2.2" />
+      </g>
+      <!-- Top-right crystal -->
+      <g transform="translate(394 176) scale(0.85)">
+        <line x1="0" y1="-18" x2="0" y2="18" />
+        <line x1="-15.6" y1="-9" x2="15.6" y2="9" />
+        <line x1="-15.6" y1="9" x2="15.6" y2="-9" />
+        <path d="M -5 -12 L 0 -8 L 5 -12 M -5 12 L 0 8 L 5 12" fill="none" stroke-width="2.2" />
+      </g>
+    </g>
+
+    <!-- Drifting snow motes -->
+    <g fill="#e0f2fe" opacity="0.75">
+      <circle cx="152" cy="218" r="3.2" />
+      <circle cx="358" cy="224" r="3.0" />
+      <circle cx="102" cy="322" r="2.6" />
+      <circle cx="412" cy="326" r="2.8" />
+      <circle cx="186" cy="414" r="2.8" />
+      <circle cx="332" cy="422" r="2.6" />
+    </g>
+  </g>
+
+  <!-- Crisp arctic glass border -->
+  <rect
+    x="14"
+    y="14"
+    width="484"
+    height="484"
+    rx="106"
+    fill="none"
+    stroke="#7dd3fc"
+    stroke-opacity="0.22"
+    stroke-width="4"
+  />
+</svg>
