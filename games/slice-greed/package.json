@@ -1,0 +1,19 @@
+{
+  "name": "game-slice-greed",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "一刀切半：贪心切割王 (Slice Greed) - Cyber neon crystal polygon-slicing arcade game",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5185",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5185",
+    "serve": "node scripts/serve-dist.mjs",
+    "qa": "node scripts/playwright-qa.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

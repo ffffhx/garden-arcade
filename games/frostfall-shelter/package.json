@@ -1,0 +1,20 @@
+{
+  "name": "game-frostfall-shelter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "极寒72小时：末日囤货避难所 (Frostfall: Last Shelter) - Portrait survival shelter & grid scavenging web game",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5184",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5184",
+    "sim": "tsx scripts/monte-carlo-sim.ts",
+    "qa": "node scripts/playwright-qa.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "game-frostfall-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "极寒72小时 3D (Frostfall: Last Shelter 3D) - Flagship Three.js 3D Survival Game",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5187",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5187",
+    "serve": "node scripts/serve-dist.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.175.0",
+    "playwright-core": "^1.52.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

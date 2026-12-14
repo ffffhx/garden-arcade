@@ -1,0 +1,25 @@
+{
+  "name": "game-bolt-pop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "拆弹拧螺丝：连锁多米诺 (Bolt Pop!) - Portrait physics unscrewing & domino chain hyper-casual web game",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5182",
+    "verify:levels": "node scripts/verify-puzzles.mjs",
+    "verify:puzzles": "node scripts/verify-puzzles.mjs",
+    "test:e2e": "node scripts/e2e-playtest.mjs"
+  },
+  "dependencies": {
+    "matter-js": "^0.20.0"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.19.6",
+    "playwright-core": "^1.52.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

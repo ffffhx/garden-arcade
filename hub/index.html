@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#060913" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Garden Arcade" />
+    <meta
+      name="description"
+      content="Garden Arcade 掌上原创游戏厅：含旗舰《极寒72小时 3D》v15.0 及 5 款高爽感 Web 原创小游戏，纯静态零后端即点即玩。"
+    />
+    <title>Garden Arcade · 极寒72小时 3D v15.0 & 6 款原创游戏厅</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f97316'/%3E%3Cstop offset='0.5' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cpolygon points='27,22 44,32 27,42' fill='url(%23g)'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-noise"></div>
+    </div>
+
+    <div id="lobby-view" class="lobby-shell">
+      <!-- Top Frosted Bar -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <defs>
+                  <linearGradient id="brandGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#f97316" />
+                    <stop offset="0.52" stop-color="#38bdf8" />
+                    <stop offset="1" stop-color="#10b981" />
+                  </linearGradient>
+                </defs>
+                <rect x="1.5" y="1.5" width="33" height="33" rx="10" fill="rgba(255,255,255,0.06)" stroke="url(#brandGrad)" stroke-width="2" />
+                <path d="M14 11.5L25.5 18L14 24.5V11.5Z" fill="url(#brandGrad)" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-name">Garden Arcade</div>
+              <div class="brand-sub">掌上原创游戏厅 · 6 款纯静态直玩合集</div>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button id="btn-share-link" class="lan-pill" type="button" title="复制大厅公网直玩地址">
+              <span class="live-dot"></span>
+              <span id="share-pill-text">纯静态直连 · 复制链接</span>
+            </button>
+            <a
+              class="icon-glass-btn"
+              href="https://github.com/ffffhx/garden-arcade"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="查看 GitHub 源码仓库"
+              aria-label="查看 GitHub 源码仓库"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Hero Flagship Spotlight Banner -->
+        <section id="hero-banner" class="hero-banner" aria-label="头号旗舰推荐">
+          <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-eyebrow-row">
+              <span class="hero-pill hero-pill-flagship">
+                <span class="spark-dot"></span>
+                <span>FLAGSHIP · 15-SPRINT EVOLUTION</span>
+              </span>
+              <span id="hero-live-badge" class="hero-live-badge">6/6 款已就绪 · 零后端纯静态</span>
+            </div>
+
+            <div class="hero-main-row">
+              <div class="hero-copy">
+                <h1 id="hero-title" class="hero-title">《极寒72小时 3D》v15.0 旗舰领衔</h1>
+                <p id="hero-desc" class="hero-desc">
+                  余温脚印 × 极光夜空 × 9:16 战报海报 × 30日热力 × 极地雪橇犬护卫 · 同源共享 6 款原创游戏 localStorage 战绩，手机与桌面零延迟即点即玩。
+                </p>
+              </div>
+              <div class="hero-cta-group">
+                <button id="btn-hero-play" class="btn-primary-glow" type="button" data-slug="frostfall-3d">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M6.3 3.7A1.5 1.5 0 0 0 4 5v10a1.5 1.5 0 0 0 2.3 1.3l8.2-5a1.5 1.5 0 0 0 0-2.6l-8.2-5Z" />
+                  </svg>
+                  <span id="btn-hero-play-label">立即玩《极寒72小时 3D》v15.0</span>
+                </button>
+                <button id="btn-random-play" class="btn-secondary-glass" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8" />
+                    <line x1="4" y1="20" x2="21" y2="3" />
+                    <polyline points="21 16 21 21 16 21" />
+                    <line x1="15" y1="15" x2="21" y2="21" />
+                    <line x1="4" y1="4" x2="9" y2="9" />
+                  </svg>
+                  <span>随机挑一款</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Unified Stats & Trophy Strip -->
+        <section class="stats-strip" aria-label="综合战绩条">
+          <div class="stat-tile">
+            <div class="stat-label">在线游戏数</div>
+            <div class="stat-value-row">
+              <span id="stat-unlocked" class="stat-value">6 / 6</span>
+              <span id="stat-unlocked-hint" class="stat-pill stat-pill-emerald">全部就绪</span>
+            </div>
+          </div>
+
+          <div class="stat-tile">
+            <div class="stat-label">累计游玩次数</div>
+            <div class="stat-value-row">
+              <span id="stat-plays" class="stat-value">0 次</span>
+              <span id="stat-plays-hint" class="stat-pill stat-pill-sky">同源存档</span>
+            </div>
+          </div>
+
+          <button id="btn-open-trophy" class="stat-tile stat-tile-interactive" type="button" aria-label="查看统一战绩墙">
+            <div class="stat-label">综合战绩徽章</div>
+            <div class="stat-value-row">
+              <span id="stat-rank" class="stat-value">新晋玩家</span>
+              <span class="stat-pill stat-pill-gold">战绩墙 →</span>
+            </div>
+          </button>
+        </section>
+
+        <!-- Recently Played / Quick Resume Strip -->
+        <section class="quick-section" aria-label="最近游玩与快速续玩">
+          <div class="section-head">
+            <div class="section-title-group">
+              <h2 id="quick-section-title" class="section-title">即点即玩 · 热门直达</h2>
+              <span id="quick-section-sub" class="section-sub">点击即刻切入全屏游玩，同源自动记录战绩</span>
+            </div>
+            <span class="poll-chip">同源 localStorage 互通</span>
+          </div>
+          <div id="recent-strip" class="recent-strip"></div>
+        </section>
+
+        <!-- 6 Game Poster Cards Grid -->
+        <section class="catalog-section" aria-label="全部原创游戏">
+          <div class="section-head">
+            <div class="section-title-group">
+              <h2 class="section-title">全部 6 款原创大作</h2>
+              <span class="section-sub">相对路径纯静态部署 · 支持大厅内嵌与独立直达</span>
+            </div>
+            <div class="filter-pills" role="tablist" aria-label="类型筛选">
+              <button class="filter-pill active" data-filter="all" type="button" role="tab" aria-selected="true">全部 6 款</button>
+              <button class="filter-pill" data-filter="3d" type="button" role="tab" aria-selected="false">3D 大作</button>
+              <button class="filter-pill" data-filter="arcade" type="button" role="tab" aria-selected="false">益智与街机</button>
+            </div>
+          </div>
+          <div id="games-grid" class="games-grid layout-all"></div>
+        </section>
+
+        <footer class="hub-footer">
+          <div class="footer-left">
+            <span class="footer-brand">Garden Arcade</span>
+            <span class="footer-sep">·</span>
+            <span id="footer-host-info">纯静态零后端 · GitHub Pages 就绪</span>
+          </div>
+          <div class="footer-right">相对路径 ./games/&lt;slug&gt;/index.html · 同源战绩共享</div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Fullscreen Seamless Game Player Overlay -->
+    <div id="player-overlay" class="player-overlay hidden" aria-hidden="true">
+      <div class="player-floating-controls">
+        <button id="btn-back-lobby" class="back-lobby-pill" type="button" title="返回 Garden Arcade 大厅" aria-label="返回大厅">
+          <span class="back-arrow" aria-hidden="true">←</span>
+          <span>大厅</span>
+        </button>
+        <a
+          id="btn-open-direct"
+          class="direct-open-pill"
+          href="./games/frostfall-3d/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="在新标签页独立打开当前游戏"
+          aria-label="在新标签页独立打开"
+        >
+          <span>独立页 ↗</span>
+        </a>
+      </div>
+      <div id="player-loading" class="player-loading">
+        <div class="loading-spinner"></div>
+        <div id="player-loading-text" class="loading-text">正在加载游戏…</div>
+      </div>
+      <iframe
+        id="game-frame"
+        class="game-frame"
+        title="Garden Arcade 游戏画面"
+        allow="fullscreen; autoplay; gamepad"
+        referrerpolicy="same-origin"
+      ></iframe>
+    </div>
+
+    <!-- Trophy Wall Modal -->
+    <div id="trophy-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trophy-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <h2 id="trophy-modal-title" class="modal-title">统一战绩墙</h2>
+            <p class="modal-sub">实时聚合 6 款游戏同源 localStorage 战绩与进度</p>
+          </div>
+          <button id="btn-close-trophy" class="modal-close" type="button" aria-label="关闭战绩墙">×</button>
+        </div>
+        <div id="trophy-summary" class="trophy-summary"></div>
+        <div id="trophy-list" class="trophy-list"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

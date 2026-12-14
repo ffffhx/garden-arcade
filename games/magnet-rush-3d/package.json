@@ -1,0 +1,25 @@
+{
+  "name": "game-magnet-rush-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "磁阵突围 3D (Magnet Rush 3D) - 3D Neon Squad Runner & Dual-Mode Magnet Railgun Shooter",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5186",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5186",
+    "serve": "node scripts/serve-dist.mjs",
+    "verify:balance": "npx tsx scripts/verify-balance.ts",
+    "test:e2e": "node scripts/e2e-webgl.mjs"
+  },
+  "dependencies": {
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.175.0",
+    "playwright-core": "^1.52.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

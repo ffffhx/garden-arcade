@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070b18" />
+    <title>磁阵突围 3D · Magnet Rush 3D</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b18'/%3E%3Ccircle cx='24' cy='32' r='13' fill='%2322d3ee'/%3E%3Ccircle cx='40' cy='32' r='13' fill='%23f43f5e'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top HUD (visible while playing) -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top-row">
+          <div class="pill level-pill">
+            <span class="pill-label">STAGE</span>
+            <span id="hud-level" class="pill-value">1 / 10</span>
+          </div>
+          <div class="pill squad-pill">
+            <span class="squad-dot"></span>
+            <span class="pill-label">军团</span>
+            <span id="hud-squad" class="pill-value squad-count">10</span>
+          </div>
+          <div class="pill score-pill">
+            <span class="pill-label">SCORE</span>
+            <span id="hud-score" class="pill-value">0</span>
+          </div>
+          <button id="btn-mute" class="icon-btn" title="音效开关" aria-label="音效开关">🔊</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div id="hud-progress-fill" class="progress-fill"></div>
+            <div class="progress-boss-marker" title="关底 Boss">☠</div>
+          </div>
+          <div id="hud-zone-label" class="zone-label">霓虹跨海大桥 · 冲刺中</div>
+        </div>
+
+        <!-- Boss HP + Shield Bar -->
+        <div id="boss-hud" class="boss-hud hidden">
+          <div class="boss-header">
+            <span id="boss-name" class="boss-name">BOSS · 铁穹机甲</span>
+            <span id="boss-distance" class="boss-dist">距离 42m</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-tag shield-tag">护盾</span>
+            <div class="bar-track shield-track">
+              <div id="boss-shield-fill" class="bar-fill shield-fill"></div>
+            </div>
+            <span id="boss-shield-val" class="bar-num">0</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-tag hp-tag">装甲</span>
+            <div class="bar-track hp-track">
+              <div id="boss-hp-fill" class="bar-fill hp-fill"></div>
+            </div>
+            <span id="boss-hp-val" class="bar-num">0</span>
+          </div>
+        </div>
+
+        <!-- Floating center callout -->
+        <div id="callout" class="callout hidden"></div>
+      </div>
+
+      <!-- Bottom Magnet Charge & Stance Bar (visible while playing) -->
+      <div id="bottom-hud" class="bottom-hud hidden">
+        <div class="charge-header">
+          <span id="stance-badge" class="stance-badge core">磁吸核心</span>
+          <span id="charge-tip" class="charge-tip">按住散开吃双门 · 松手轰穿甲炮</span>
+          <span id="charge-pct" class="charge-pct">0%</span>
+        </div>
+        <div class="charge-track">
+          <div id="charge-fill" class="charge-fill"></div>
+          <div class="charge-threshold" style="left: 28%"></div>
+        </div>
+      </div>
+
+      <!-- Start Overlay -->
+      <div id="overlay-title" class="overlay">
+        <div class="panel title-panel">
+          <div class="badge-chip">3D NEON SQUAD RUNNER</div>
+          <h1 class="game-title">磁阵突围 <span class="title-3d">3D</span></h1>
+          <p class="game-sub">MAGNET RUSH 3D · 枪火军团进化版</p>
+
+          <div class="mechanic-cards">
+            <div class="m-card spread">
+              <div class="m-icon">⬌</div>
+              <div>
+                <div class="m-title">按住屏幕 · 磁力散开</div>
+                <div class="m-desc">宽阵横跨双轨，同时吃双增益门并急速蓄能（小心蹭红门）</div>
+              </div>
+            </div>
+            <div class="m-card beam">
+              <div class="m-icon">⚡</div>
+              <div>
+                <div class="m-title">松手瞬间 · 磁轨穿甲炮</div>
+                <div class="m-desc">全军坍缩聚核，发射贯通电磁激光轰碎 Boss 护盾与路障</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="level-select-wrap">
+            <div class="level-select-head">
+              <span>选择关卡 (10关递进)</span>
+              <span id="title-best-stats" class="best-stats">最高关: 1 · 最高分: 0</span>
+            </div>
+            <div id="level-grid" class="level-grid"></div>
+          </div>
+
+          <button id="btn-start" data-action="start" class="primary-btn">
+            <span>出击 · 磁阵启动</span>
+            <span class="btn-sub">滑动移动 / 按住散开 / 松手轰炮</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Overlay (Victory / Defeat) -->
+      <div id="overlay-result" class="overlay hidden">
+        <div class="panel result-panel">
+          <div id="result-badge" class="badge-chip">STAGE CLEAR</div>
+          <h2 id="result-title" class="result-title">突围成功！</h2>
+          <p id="result-subtitle" class="result-subtitle">Boss 机甲已被磁轨巨炮彻底瓦解</p>
+
+          <div class="result-stats">
+            <div class="r-stat">
+              <span class="r-label">本关得分</span>
+              <span id="res-score" class="r-val">0</span>
+            </div>
+            <div class="r-stat">
+              <span class="r-label">峰值军团</span>
+              <span id="res-peak-squad" class="r-val">0</span>
+            </div>
+            <div class="r-stat">
+              <span class="r-label">磁轨轰击</span>
+              <span id="res-beams" class="r-val">0</span>
+            </div>
+            <div class="r-stat">
+              <span class="r-label">双门连吃</span>
+              <span id="res-dual-gates" class="r-val">0</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-next" data-action="next" class="primary-btn">下一关</button>
+            <button id="btn-retry" data-action="retry" class="secondary-btn">一键重开</button>
+            <button id="btn-home" data-action="home" class="ghost-btn">返回大厅</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

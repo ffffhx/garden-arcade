@@ -1,0 +1,11 @@
+{
+  "name": "garden-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Garden Arcade: Frostfall 72H 3D (v15.0) + 5 Hyper-Casual Web Games & Pure-Static Arcade Hub",
+  "scripts": {
+    "build:site": "node scripts/build-site.mjs",
+    "preview:site": "npx --yes serve .site -l 4173"
+  }
+}
